@@ -46,6 +46,7 @@ def main():
                        'no_new_model_inference': True}}
     rank_methods = list(ranks)
     source_files = list(inputs['files'])
+    result['meta']['source_acquisition'] = json.loads((ROOT / 'SOURCE_ACQUISITION.json').read_text())['files']
     result['meta']['rank_methods'] = rank_methods
     result['meta']['source_files'] = source_files
     columns = list(cases[0])

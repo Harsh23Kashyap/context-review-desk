@@ -16,7 +16,7 @@ The source is Shi, Han, Lewis, Tsvetkov, Zettlemoyer and Yih, [Trusting Your Evi
 - Inspect all 3,999 saved factual records, their ranks and pinned source links.
 - Paste your own passage and two answers. Compute surface flags locally, record a decision, save on that browser or download the complete review.
 
-The app makes no model calls and sends no entered text anywhere. Nothing is saved automatically. Authored examples illustrate false reassurance from mentions or agreement. They are not presented as real model outputs. The application is an inspection workflow; no actual reviewer improvement, correction rate, calibration or factuality guarantee was measured.
+The app makes no model calls and sends no entered text anywhere. The saved-case viewer can fetch three pinned public files directly from GitHub after an explicit click, verify their hashes, and display that case’s original passage and answers. The first fetch is about 6 MB; the copies stay in page memory and can be cleared. Export retains factual records and source pointers rather than fetched source text. Nothing is saved automatically. Authored examples illustrate false reassurance from mentions or agreement. They are not presented as real model outputs. The application is an inspection workflow; no actual reviewer improvement, correction rate, calibration or factuality guarantee was measured.
 
 ## Reproduce the saved analysis
 

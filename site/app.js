@@ -61,6 +61,11 @@ const state = {
   traceStep: 0,
 };
 const storageKey = "context-checkpoint-review-v1";
+const fetchedSources = new Map();
+let sourceController = null;
+let fetchedCase = null;
+let sourceMessage = "";
+let sourceLoading = false;
 let timer = null,
   editSnapshot = null;
 const history = [];
@@ -348,6 +353,13 @@ function renderCases() {
       return button;
     }),
   );
+  if (fetchedCase !== state.selected) {
+    if (sourceController) sourceController.abort();
+    sourceController = null;
+    sourceLoading = false;
+    sourceMessage = "";
+    fetchedCase = state.selected;
+  }
   const selected = data.cases.find((row) => row.id === state.selected);
   const detail = $("case-detail");
   if (!selected) {
@@ -403,9 +415,215 @@ function renderCases() {
       "small",
     ),
     list,
+    sourcePanel(selected),
     links,
     disclosure,
   );
+}
+
+function sourcePanel(selected) {
+  const panel = node("section", undefined, "fetched-source");
+  panel.append(
+    node("h5", "Read the actual source pair"),
+    node(
+      "p",
+      "Fetches the pinned public files directly from GitHub. Hashes and the selected case’s saved flags are checked before any text is shown.",
+      "small",
+    ),
+  );
+  const load = node(
+    "button",
+    sourceLoading ? "Loading pinned source…" : "Load this case from GitHub",
+  );
+  load.disabled = sourceLoading;
+  load.addEventListener("click", () => loadCaseSource(selected));
+  panel.append(load);
+  if (sourceLoading) {
+    const stop = node("button", "Stop source loading");
+    stop.addEventListener("click", () => {
+      sourceController?.abort();
+      sourceController = null;
+      sourceLoading = false;
+      sourceMessage =
+        "Source loading stopped. Saved study records are unchanged.";
+      renderCases();
+    });
+    panel.append(stop);
+  }
+  if (fetchedSources.size) {
+    const clear = node("button", "Forget fetched sources");
+    clear.addEventListener("click", () => {
+      sourceController?.abort();
+      sourceController = null;
+      sourceLoading = false;
+      fetchedSources.clear();
+      sourceMessage = "Fetched source copies cleared from this page’s memory.";
+      renderCases();
+    });
+    panel.append(clear);
+  }
+  const status = node(
+    "p",
+    sourceMessage ||
+      "Optional: about 6 MB for the first case. Nothing you enter in the local inspector is sent.",
+    "small",
+  );
+  status.setAttribute("role", "status");
+  panel.append(status);
+  if (!sourceLoading && sourceMessage.startsWith("Verified")) {
+    try {
+      const records = sourceRecords(selected.id);
+      for (const [title, text] of [
+        ["Question", records.query],
+        ["Source passage", records.passage],
+        ["Ordinary cached output", records.ordinary],
+        ["CAD cached output", records.cad],
+        ["Supplied gold string", records.gold],
+      ]) {
+        panel.append(node("h6", title));
+        const value = node("pre", text || "(empty)", "source-value");
+        value.tabIndex = 0;
+        value.setAttribute("aria-label", title);
+        panel.append(value);
+      }
+      panel.append(
+        node(
+          "p",
+          "These are original source strings, not new generations or verified statements of truth. Export keeps the saved factual record and source pointers; fetched text stays only in this page’s memory.",
+          "small",
+        ),
+      );
+    } catch {
+      panel.append(
+        node(
+          "p",
+          "The fetched case is no longer available. Load it again.",
+          "small",
+        ),
+      );
+    }
+  }
+  return panel;
+}
+const sourceNames = [
+  "nqswap_2_-1.jsonl",
+  "nqswap_1_0.jsonl.output_topp0.0_genlen10.jsonl",
+  "nqswap_2_-1.jsonl.output_topp0.0_genlen10.jsonl",
+];
+function sourceRecords(id) {
+  const input = fetchedSources.get(sourceNames[0]),
+    ordinary = fetchedSources.get(sourceNames[1]),
+    cad = fetchedSources.get(sourceNames[2]);
+  const full = input.get(`${id}:0`),
+    prior = input.get(`${id}:1`);
+  if (
+    !full.context_string.endsWith(prior.context_string) ||
+    !prior.context_string
+  )
+    throw new Error("The pinned query is not an exact context suffix.");
+  return {
+    query: prior.context_string,
+    passage: full.context_string.slice(0, -prior.context_string.length),
+    ordinary: ordinary.get(`${id}:0`).string[0],
+    cad: cad.get(`${id}:0`).string[0],
+    gold: full.gold_answers,
+  };
+}
+async function fetchSource(name, signal) {
+  if (fetchedSources.has(name)) return;
+  const spec = data.meta.source_acquisition[name];
+  if (
+    !/^https:\/\/api\.github\.com\/repos\/xhan77\/context-aware-decoding\/git\/blobs\/[a-f0-9]{40}$/.test(
+      spec.url,
+    )
+  )
+    throw new Error("Unexpected pinned source URL.");
+  const response = await fetch(spec.url, {
+    signal,
+    headers: { Accept: "application/vnd.github+json" },
+  });
+  if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+  const blob = await response.json();
+  if (blob.encoding !== "base64" || blob.sha !== spec.git_blob)
+    throw new Error("Git blob identity mismatch.");
+  const bytes = Uint8Array.from(atob(blob.content.replace(/\s/g, "")), (c) =>
+    c.charCodeAt(0),
+  );
+  const digest = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+    (n) => n.toString(16).padStart(2, "0"),
+  ).join("");
+  if (bytes.length !== spec.bytes || digest !== spec.sha256)
+    throw new Error("Pinned source hash mismatch.");
+  const records = new Map();
+  for (const line of new TextDecoder().decode(bytes).split("\n")) {
+    if (!line.trim()) continue;
+    const record = JSON.parse(line),
+      key = `${record.input_index}:${record.assigned_process}`;
+    if (records.has(key)) throw new Error("Duplicate source record.");
+    records.set(key, record);
+  }
+  if (signal.aborted)
+    throw new DOMException("Source load cancelled", "AbortError");
+  fetchedSources.set(name, records);
+}
+async function loadCaseSource(selected) {
+  if (sourceController) sourceController.abort();
+  const controller = new AbortController();
+  sourceController = controller;
+  sourceLoading = true;
+  sourceMessage =
+    "Fetching three pinned public files and checking their SHA-256 hashes…";
+  fetchedCase = selected.id;
+  renderCases();
+  const timeout = setTimeout(() => controller.abort(), 90000);
+  try {
+    await Promise.all(
+      sourceNames.map((name) => fetchSource(name, controller.signal)),
+    );
+    const records = sourceRecords(selected.id),
+      checked = inspectPair(records.passage, records.ordinary, records.cad);
+    for (const [key, value] of Object.entries(checked))
+      if (selected[key] !== value)
+        throw new Error(
+          "Source strings disagree with the saved factual flags.",
+        );
+    for (const [arm, text] of [
+      ["ordinary", records.ordinary],
+      ["cad", records.cad],
+    ]) {
+      const answer = canonical(text),
+        gold = canonical(records.gold);
+      if (
+        (Boolean(answer.length) &&
+          JSON.stringify(answer) === JSON.stringify(gold)) !==
+        selected[`${arm}_match`]
+      )
+        throw new Error(
+          "Source match endpoint disagrees with the saved record.",
+        );
+    }
+    if (sourceController !== controller || state.selected !== selected.id)
+      return;
+    sourceLoading = false;
+    sourceMessage =
+      "Verified three pinned file hashes and the selected case’s surface flags and normalized matches.";
+    sourceController = null;
+    renderCases();
+  } catch (error) {
+    if (sourceController !== controller || state.selected !== selected.id)
+      return;
+    controller.abort();
+    sourceLoading = false;
+    sourceController = null;
+    sourceMessage =
+      error.name === "AbortError"
+        ? "Source loading stopped or timed out. You can retry; saved study records are unchanged."
+        : `Could not load verified source (${error.message}). Retry the button or use the pinned file links below.`;
+    renderCases();
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function readDraft() {
@@ -623,6 +841,8 @@ function exportReview() {
     workspace: state.view,
     original_execution_commit: data.meta.execution_commit,
     source_pin: data.meta.source_pin,
+    source_repository: data.meta.source_repository,
+    source_base: data.meta.source_base,
     no_new_model_inference: true,
     scope: data.meta.scope,
   };

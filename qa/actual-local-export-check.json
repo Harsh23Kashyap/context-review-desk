@@ -1,0 +1,25 @@
+{
+  "state": "passed",
+  "actual_case0_complete_facts_and_all4ranks_exact": true,
+  "actual_entered_review_save_restore_reload_export_passed": true,
+  "downloads": [
+    {
+      "file": "context-checkpoint-review.json",
+      "sha256": "6faf1380becd2253a729c30b19a63195452027c8144900e8af49955d5bb514db"
+    },
+    {
+      "file": "context-checkpoint-review (1).json",
+      "sha256": "e6cdcad7fba350794f16e3325f6d26b5144b8a7632c4a1bce11e85983f8750a7"
+    },
+    {
+      "file": "context-checkpoint-review (2).json",
+      "sha256": "40dc630fbc0e2445fc89c4dfa65c6da9c64acd424b320bc7444b0e9acc79848a"
+    },
+    {
+      "file": "context-checkpoint-review (3).json",
+      "sha256": "8fac7e9d66968a3713428348ae4727ad6ccff34b1e4ad75f17b997c72d28c3f2"
+    }
+  ],
+  "all28curve_rows_and_selected800_checkpoint_export_exact": true,
+  "final_source_pointers_included_fetched_raw_text_excluded": true
+}

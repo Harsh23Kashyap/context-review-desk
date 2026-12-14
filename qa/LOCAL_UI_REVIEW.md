@@ -15,3 +15,15 @@ Three actual downloads were verified: full case0 factual features and all ranks;
 No spoken screen-reader session, OS reduced-motion emulation, 200% zoom, exhaustive rendered SVG/contrast audit or external usability test was performed. The reduced-motion branch and finite/offscreen controls are implemented; implementation is not a claim of OS emulation. Declared opaque text/accent colors were numerically spot-checked on three backgrounds in both themes; this is not a complete rendered contrast certification.
 
 The initial per-case keyed projection was3,172,783bytes. A lossless column/row representation reduced it to881,977bytes, about72.2% smaller. The complete projection and all browser calculations passed after this change; no case or outcome was removed. HTML/CSS/JavaScript were formatted conventionally. No deliberate irregular spacing or invented human authorship claim was added.
+
+## Source-view follow-up
+
+Native GitHub source-route inspection found the4.13MBinputfile cannot render inline. An explicit on-demand viewer was added; threeGitblobAPIpayloads are fetched directly in the reader’s browser, checked byGitblobidentity/bytecount/SHA256, then the selectedsixsurfaceflags and twofullnormalizedmatchbits are checked against the savedcase before text appears. Actualcase0and1loadedandverified; switchingcases reuses only the alreadyverifiedbytes. Forgetclearedallsourcecopiesfrompage memory. No rawsource strings enter the staticbundle or caseexport. No enteredlocaltext is senttoGitHub.
+
+The Stop-source-loading test could not reach the button because the cached load completed before the click. The test locator timed out; this is recorded as unverified cancellation UI, not a pass or applicationfailure. The implementation has explicitabort/90secondtimeout and never displayspartial/stalesource text. SourceHTTPerror/hash-mismatch branches have not yet been natively exercised.
+
+A phoneviewport override after closing the source-route tab returned thedesktopwidth on immediateDOMmeasurement; this is not counted as source-view phoneproof. Earlier three-workspace390pxproof remainsvalid. A fresh responsivecheck follows separately.
+
+Final source-view check: a fresh responsive tab75verified390px viewport/bodywidth390with the loadedsourcepanel and readablewrappedtext. The earlier immediateviewportmeasurement1280is retained as an observationfailure. Sourcecopieswerecleared andthattemporarytabclosed. An isolatedprivatefixtureat4662changedonlytheexpectedcontextfilesha256tozero: the nativeappreportedPinnedsourcehashmismatchandrenderedzero.source-valuepanels. Sourcefiles andall22scientificfileswereunchanged; thisexpectedfixtureisnotbundledinthepublicrelease. Allfetchedtext remainedhiddenonfailure. The privatefixturetabwasclosed. StopcancellationUIandremoteHTTPerrorresponse remain unverified; manualspeech/OSmotion/200%zoom/exhaustivecontrast/usability gapsremain.
+
+Final payload883200bytes(afteron-demandmetadata), versus3172783bytesinitial. Actualfinalcase0exportretains source_repository/source_base and completefactualrecord; fetchedrawtextisexcludedaslabelled.

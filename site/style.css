@@ -956,3 +956,30 @@ button[aria-pressed="true"]:hover:not(:disabled) {
   font-size: 14px;
   margin: 12px 0 2px;
 }
+
+.fetched-source {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.fetched-source h5 {
+  font:
+    22px/1.3 Georgia,
+    serif;
+  margin: 0 0 12px;
+}
+.fetched-source h6 {
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+.fetched-source button {
+  font-size: 13px;
+  margin: 0 6px 10px 0;
+}
+.source-value {
+  max-height: 18rem;
+  overflow: auto;
+  padding: 12px;
+  border-left: 2px solid var(--line);
+  background: var(--white);
+}
