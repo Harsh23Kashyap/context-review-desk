@@ -1,0 +1,150 @@
+{
+  "state": "passed",
+  "pairs": [
+    {
+      "theme": "light",
+      "text": "ink",
+      "background": "paper",
+      "contrast": 13.221436125106015
+    },
+    {
+      "theme": "light",
+      "text": "ink",
+      "background": "panel",
+      "contrast": 12.150849524386897
+    },
+    {
+      "theme": "light",
+      "text": "ink",
+      "background": "warning",
+      "contrast": 11.443706894376609
+    },
+    {
+      "theme": "light",
+      "text": "muted",
+      "background": "paper",
+      "contrast": 6.176332028851914
+    },
+    {
+      "theme": "light",
+      "text": "muted",
+      "background": "panel",
+      "contrast": 5.676212507106075
+    },
+    {
+      "theme": "light",
+      "text": "muted",
+      "background": "warning",
+      "contrast": 5.345874135890436
+    },
+    {
+      "theme": "light",
+      "text": "accent",
+      "background": "paper",
+      "contrast": 5.896758359901678
+    },
+    {
+      "theme": "light",
+      "text": "accent",
+      "background": "panel",
+      "contrast": 5.419276910227575
+    },
+    {
+      "theme": "light",
+      "text": "accent",
+      "background": "warning",
+      "contrast": 5.103891412336165
+    },
+    {
+      "theme": "light",
+      "text": "good",
+      "background": "paper",
+      "contrast": 7.16296641354876
+    },
+    {
+      "theme": "light",
+      "text": "good",
+      "background": "panel",
+      "contrast": 6.58295560449719
+    },
+    {
+      "theme": "light",
+      "text": "good",
+      "background": "warning",
+      "contrast": 6.1998475320893895
+    },
+    {
+      "theme": "dark",
+      "text": "ink",
+      "background": "paper",
+      "contrast": 14.16427405594538
+    },
+    {
+      "theme": "dark",
+      "text": "ink",
+      "background": "panel",
+      "contrast": 10.252538497254632
+    },
+    {
+      "theme": "dark",
+      "text": "ink",
+      "background": "warning",
+      "contrast": 11.06716714069633
+    },
+    {
+      "theme": "dark",
+      "text": "muted",
+      "background": "paper",
+      "contrast": 9.718218885856853
+    },
+    {
+      "theme": "dark",
+      "text": "muted",
+      "background": "panel",
+      "contrast": 7.034346614479161
+    },
+    {
+      "theme": "dark",
+      "text": "muted",
+      "background": "warning",
+      "contrast": 7.593269679394871
+    },
+    {
+      "theme": "dark",
+      "text": "accent",
+      "background": "paper",
+      "contrast": 9.82407464973304
+    },
+    {
+      "theme": "dark",
+      "text": "accent",
+      "background": "panel",
+      "contrast": 7.110968281781719
+    },
+    {
+      "theme": "dark",
+      "text": "accent",
+      "background": "warning",
+      "contrast": 7.675979419900923
+    },
+    {
+      "theme": "dark",
+      "text": "good",
+      "background": "paper",
+      "contrast": 10.641575950187205
+    },
+    {
+      "theme": "dark",
+      "text": "good",
+      "background": "panel",
+      "contrast": 7.702700941101734
+    },
+    {
+      "theme": "dark",
+      "text": "good",
+      "background": "warning",
+      "contrast": 8.314728959349805
+    }
+  ],
+  "scope": "Declared opaque text/accent colors on three backgrounds; not exhaustive rendered SVG/contrast audit"
+}

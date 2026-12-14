@@ -1,0 +1,37 @@
+{
+  "state": "passed",
+  "fresh_independent_checker_passed": true,
+  "files": [
+    {
+      "file": "cases.json",
+      "byte_identical": true,
+      "sha256": "01ee2584174dbe2d5d50d61176df33c941f40f7690f0e1e39f926c157c526fd7"
+    },
+    {
+      "file": "curves.json",
+      "byte_identical": true,
+      "sha256": "f0a4be2406a48102f18e88e1989a103b04b15a5ff7044baa9ebaf142d4ac8539"
+    },
+    {
+      "file": "features.json",
+      "byte_identical": true,
+      "sha256": "dbb6c10561dd56d6c2819ed937f17ce17ccfd5bedb9b3cd0493228be7191495b"
+    },
+    {
+      "file": "ranks.json",
+      "byte_identical": true,
+      "sha256": "342524096e9adba2690f1e880c87523d5df656df930d11bd648d73aac9745f91"
+    },
+    {
+      "file": "summary.json",
+      "byte_identical": true,
+      "sha256": "e4f4ccca7276f1ef917aba85f302beea428bb43cf874fc04a73d02118c1a0d8f"
+    },
+    {
+      "file": "manifest.json",
+      "byte_identical": true,
+      "sha256": "a6c98189a3f1ba484b19b2c375590f6e26f5e02ccbfead510cdd0748bc38ab95"
+    }
+  ],
+  "scope": "Fresh cached-data analysis, not fresh model predictions; execution/timing excluded"
+}

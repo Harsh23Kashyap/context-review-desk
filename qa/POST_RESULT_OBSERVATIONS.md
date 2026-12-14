@@ -1,0 +1,7 @@
+# First result and cache suitability observations
+
+Registered primary captured-miss difference at800reviewedcases is0versussupport-only and0versusdisagreement-only; allfourrankings capture800misses. CADfullnormalizedmatch7/3999, ordinary4/3999; firstnonemptylinesensitivities14/17. Theseare ownfrozenstringendpoints, notpaper-exactEM or semantictruth. No newmodelprediction executed. First output commit is recorded in Git, no originalbody rewritten.
+
+After independentvalidation, the firstfivecachedstrings were inspected privately. They include article continuations rather than succinctanswers. No raw strings are included here. The original_answer field canonically equals gold_answers in3999/3999 records. This was computed after the primary outcome and is an explicit post-result observation. It cannot be interpreted as copying an actual original pre-swap answer or model prior. Preserve the original field-derived bits with that naming caveat.
+
+Pinned Gitfiles establishthebytes/indexpairing, not an independentlyattested originalinference run/checkpoint. Inputmodel isllama-7b, notpaperTable3's13B/30BLLaMA. Sourceinputsequalexceptweights andIDssame, but noauthor-run receipt here provesfullcacheconfiguration orsemanticbenchmark suitability. Do not conclude CADfailed generally, sourcepaperscoreswrong, or a formatfixwouldrestoreexpectedaccuracy. The frozenprimaryqueue has little discriminating value at this observed near-ceilingmissrate. Any newparser,metric,experiment or hypothesismust beseparatefromthefirststudy.

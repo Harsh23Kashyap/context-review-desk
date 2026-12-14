@@ -1,0 +1,30 @@
+{
+  "pin": "1281d7fcd0e7e49d786c78d3170a3048dd9f6dc2",
+  "purpose": "Private runtime read-only acquisition; raw files not redistributed in release",
+  "files": {
+    "nqswap_1_0.jsonl": {
+      "sha256": "c799ffbfdbb603c988d54fba4707f23b4e34201be46d0998bd370c21ed77cf58",
+      "bytes": 4325911,
+      "git_blob": "e6392a2d11d54260e14780e375e972deafa21727",
+      "url": "https://api.github.com/repos/xhan77/context-aware-decoding/git/blobs/e6392a2d11d54260e14780e375e972deafa21727"
+    },
+    "nqswap_1_0.jsonl.output_topp0.0_genlen10.jsonl": {
+      "sha256": "a0671e8b1e36b31c24175f046cf095ea128c15c73e395a82e7bc0137c5352b9d",
+      "bytes": 928430,
+      "git_blob": "1d054c3698d352b0fb4b6a3875137cd47fdaf834",
+      "url": "https://api.github.com/repos/xhan77/context-aware-decoding/git/blobs/1d054c3698d352b0fb4b6a3875137cd47fdaf834"
+    },
+    "nqswap_2_-1.jsonl": {
+      "sha256": "6e3d14e5a6a0fa6e1b76f23632de19826192f0164943153912a51cbb2630649f",
+      "bytes": 4329910,
+      "git_blob": "fcff70b5adde734d3b61cfb76a312eba55baaf0a",
+      "url": "https://api.github.com/repos/xhan77/context-aware-decoding/git/blobs/fcff70b5adde734d3b61cfb76a312eba55baaf0a"
+    },
+    "nqswap_2_-1.jsonl.output_topp0.0_genlen10.jsonl": {
+      "sha256": "5f4d7cf6d260622a1763b453be6143e2be983526e9eb4a44ff671bd33785aee9",
+      "bytes": 938521,
+      "git_blob": "aac7eb9fe180fb0fb37f304bdecfaff30177b612",
+      "url": "https://api.github.com/repos/xhan77/context-aware-decoding/git/blobs/aac7eb9fe180fb0fb37f304bdecfaff30177b612"
+    }
+  }
+}

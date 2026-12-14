@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A source-bound review of 3,999 released answer pairs, with a local context-inspection desk and all strong controls."
+    />
+    <title>Context Checkpoint · Inspect the evidence first</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the review desk</a>
+    <header>
+      <a class="wordmark" href="#"
+        >CONTEXT CHECKPOINT<span class="mark" aria-hidden="true">↗</span></a
+      >
+      <nav aria-label="Page">
+        <a href="#source">Study & source</a
+        ><a href="https://github.com/Harsh23Kashyap/context-review-desk">Code</a
+        ><button id="theme" aria-pressed="false">Dark view</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">
+            Context-aware decoding / an independent cache review
+          </p>
+          <h1>Inspect the evidence<br />before the queue.</h1>
+          <p class="intro">
+            Which answers should a reviewer inspect first? On this released
+            cache, a more elaborate ranking tied its simple controls. The
+            cache’s answer format needs attention first.
+          </p>
+          <a class="primary" href="#desk"
+            >Open the checkpoint <span aria-hidden="true">↘</span></a
+          >
+          <p class="related">
+            Related to Shi, Han and colleagues’
+            <a href="https://aclanthology.org/2024.naacl-short.69/"
+              >Trusting Your Evidence</a
+            >.
+          </p>
+        </div>
+        <aside class="finding" aria-label="The actual primary finding">
+          <p class="eyebrow">At 800 reviewed cases</p>
+          <p class="big-result">+0</p>
+          <p>
+            additional normalized-answer misses captured versus support-only or
+            disagreement-only ranking.
+          </p>
+          <div class="mini-rule"></div>
+          <strong>3,999 cached pairs. No new model run.</strong>
+          <p class="small">
+            All four queues captured 800 misses. With 3,992 misses in the cache,
+            this says little about which queue is useful.
+          </p>
+        </aside>
+      </section>
+      <aside class="compatibility">
+        <span class="flag" aria-hidden="true">!</span>
+        <div>
+          <h2>Check the cache before drawing a model conclusion.</h2>
+          <p>
+            Only <strong>7 of 3,999 CAD strings</strong> matched the supplied
+            gold answer under the frozen normalization. Inspected examples
+            included article continuations. These are cached 7B outputs, not a
+            reproduction of the paper’s model results.
+          </p>
+        </div>
+      </aside>
+      <section id="desk" tabindex="-1" class="desk">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">The review desk</p>
+            <h2>Follow a result. Try a case.</h2>
+          </div>
+          <button id="export" disabled>
+            Export this view <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+        <p id="load-status" role="status">Loading the complete saved census…</p>
+        <button id="retry" hidden>Retry loading</button>
+        <div id="ready" hidden>
+          <nav class="workspaces" aria-label="Review workspaces">
+            <button data-view="budget" aria-pressed="true">
+              <span>01</span> Review budget</button
+            ><button data-view="cases" aria-pressed="false">
+              <span>02</span> Saved cases</button
+            ><button data-view="local" aria-pressed="false">
+              <span>03</span> Try your own
+            </button>
+          </nav>
+          <section
+            id="budget-panel"
+            class="workspace"
+            aria-labelledby="budget-title"
+          >
+            <div class="workspace-heading">
+              <div>
+                <p class="eyebrow">A fixed, retrospective comparison</p>
+                <h3 id="budget-title">All four queues tied at 800 reviews.</h3>
+              </div>
+              <p>
+                No answers were corrected by a person in this study. “Captured”
+                means selected for possible review.
+              </p>
+            </div>
+            <div class="budget-control">
+              <label for="budget"
+                >Review checkpoint <output id="budget-value"></output></label
+              ><input
+                id="budget"
+                type="range"
+                min="0"
+                max="6"
+                value="4"
+                step="1"
+                aria-describedby="budget-help"
+              />
+              <p id="budget-help" class="small">
+                Seven frozen checkpoints: 0%, 1%, 5%, 10%, 20%, 50%, 100%. The
+                spacing on this control follows checkpoints, not equal-sized
+                budgets.
+              </p>
+            </div>
+            <div class="chart-heading">
+              <h4>Normalized-answer misses selected</h4>
+              <button id="difference" aria-pressed="false">
+                Show differences from support-only
+              </button>
+            </div>
+            <div
+              id="budget-chart"
+              class="figure"
+              role="img"
+              aria-label="Complete fixed-checkpoint review curves, with all four controls"
+            ></div>
+            <div
+              id="budget-methods"
+              class="method-legend"
+              aria-label="Rankings"
+            ></div>
+            <p id="budget-result" role="status"></p>
+            <div
+              id="budget-table"
+              class="table-scroll"
+              tabindex="0"
+              aria-label="Exact results at the selected checkpoint; scroll horizontally"
+            ></div>
+            <p class="small">
+              The lines connect seven saved checkpoints. They do not estimate
+              intermediate budgets. The exact uniform-random expectation is a
+              mathematical reference, not an observed reviewer trial.
+            </p>
+            <details>
+              <summary>
+                See every frozen checkpoint and the selective policies
+              </summary>
+              <div
+                id="all-checkpoints"
+                class="table-scroll"
+                tabindex="0"
+                aria-label="All checkpoint counts"
+              ></div>
+              <h4>Coverage changes the interpretation</h4>
+              <div
+                id="policies"
+                class="table-scroll"
+                tabindex="0"
+                aria-label="Complete selective policy results"
+              ></div>
+              <p>
+                Literal mention is not entailment, and agreement is not truth.
+                Compare accepted counts as well as matches. All-abstain answers
+                nothing.
+              </p>
+            </details>
+          </section>
+          <section
+            id="cases-panel"
+            class="workspace"
+            aria-labelledby="cases-title"
+            hidden
+          >
+            <div class="workspace-heading">
+              <div>
+                <p class="eyebrow">
+                  Every released pair, without a cherry-picked subset
+                </p>
+                <h3 id="cases-title">Inspect the flags behind a rank.</h3>
+              </div>
+              <p>
+                The app bundles factual features and IDs. Full source strings
+                stay in the pinned repository; links below open the original
+                records.
+              </p>
+            </div>
+            <div class="controls">
+              <label
+                >Find an exact case ID<input
+                  id="case-query"
+                  inputmode="numeric"
+                  placeholder="All 3,999 cases"
+                  aria-label="Find an exact case ID" /></label
+              ><label
+                >Show<select id="case-filter">
+                  <option value="all">All cases</option>
+                  <option value="cad_match">CAD normalized match</option>
+                  <option value="cad_miss">CAD normalized miss</option>
+                  <option value="agreement">Predictions agree</option>
+                  <option value="unmentioned">
+                    CAD not literally mentioned
+                  </option>
+                  <option value="mentioned_miss">
+                    CAD mentioned, but normalized miss
+                  </option>
+                </select></label
+              ><label
+                >Order<select id="case-order">
+                  <option value="evidence_gap">Evidence gap</option>
+                  <option value="support_only">Support only</option>
+                  <option value="disagreement_only">Disagreement only</option>
+                  <option value="hash_only">Neutral hash order</option>
+                </select></label
+              >
+            </div>
+            <p id="case-status" role="status"></p>
+            <div class="case-layout">
+              <div>
+                <div class="pager">
+                  <button id="case-prev">Previous</button
+                  ><output id="case-window" aria-live="polite"></output
+                  ><button id="case-next">Next</button>
+                </div>
+                <label class="small" for="case-position"
+                  >Case window<input
+                    id="case-position"
+                    type="range"
+                    min="0"
+                    max="0"
+                    step="12"
+                    value="0"
+                /></label>
+                <a class="case-skip" href="#case-detail"
+                  >Skip to the selected case ↓</a
+                >
+                <div id="case-list" class="case-list"></div>
+              </div>
+              <article
+                id="case-detail"
+                tabindex="-1"
+                class="case-detail"
+                aria-label="Selected saved case"
+              ></article>
+            </div>
+            <p class="footnote">
+              The source field <code>original_answer</code> equals
+              <code>gold_answers</code> after normalization in all 3,999
+              records. Its copy flag cannot identify copying a separate pre-swap
+              answer or model prior.
+            </p>
+          </section>
+          <section
+            id="local-panel"
+            class="workspace"
+            aria-labelledby="local-title"
+            hidden
+          >
+            <div class="workspace-heading">
+              <div>
+                <p class="eyebrow">A local inspection tool / no model calls</p>
+                <h3 id="local-title">A mention is only a mention.</h3>
+              </div>
+              <p>
+                Paste a passage and two answers. Inspect surface signals, then
+                record your own decision. Entered text stays in this browser.
+              </p>
+            </div>
+            <div class="examples" aria-label="Authored examples">
+              <button data-example="negation">
+                Mentioned, but contradicted</button
+              ><button data-example="exclusive">One answer appears</button
+              ><button data-example="continuation">
+                A non-answer continuation
+              </button>
+            </div>
+            <p id="example-note" class="small"></p>
+            <div class="input-layout">
+              <label class="passage-label"
+                >Passage<textarea
+                  id="passage"
+                  rows="5"
+                  maxlength="16000"
+                ></textarea></label
+              ><label
+                >Ordinary answer<textarea
+                  id="ordinary"
+                  rows="3"
+                  maxlength="2000"
+                ></textarea></label
+              ><label
+                >CAD answer<textarea
+                  id="cad"
+                  rows="3"
+                  maxlength="2000"
+                ></textarea>
+              </label>
+            </div>
+            <p id="local-status" role="status"></p>
+            <div id="local-result">
+              <div class="trace-tools">
+                <button id="trace-next">
+                  Next inspection step <span aria-hidden="true">→</span></button
+                ><button id="trace-play">Play trace</button
+                ><output id="trace-status" aria-live="polite"></output>
+              </div>
+              <div
+                id="local-diagram"
+                class="figure"
+                role="img"
+                aria-label="Surface checks lead to human review, not an automatic truth verdict"
+              ></div>
+              <div id="local-flags" class="local-flags"></div>
+              <p class="warning">
+                This tool does not decide whether either answer is true. An
+                answer can appear in a passage that rejects it, and two answers
+                can agree on the same mistake.
+              </p>
+              <details>
+                <summary>
+                  Inspect the normalized tokens and every selective rule
+                </summary>
+                <div
+                  id="local-policies"
+                  class="table-scroll"
+                  tabindex="0"
+                  aria-label="Local policy choices"
+                ></div>
+                <pre id="local-tokens"></pre>
+              </details>
+            </div>
+            <div class="review-note">
+              <label
+                >Your decision<select id="decision">
+                  <option value="needs_review">Needs review</option>
+                  <option value="use_ordinary">Use ordinary answer</option>
+                  <option value="use_cad">Use CAD answer</option>
+                  <option value="hold">Hold both</option>
+                </select></label
+              ><label
+                >Your notes<textarea
+                  id="notes"
+                  rows="3"
+                  maxlength="8000"
+                  placeholder="What evidence would you want to check?"
+                ></textarea>
+              </label>
+              <div class="review-actions">
+                <button id="save">Save on this browser</button
+                ><button id="restore">Restore saved review</button
+                ><button id="undo" disabled>Undo local change</button
+                ><button id="clear">Clear saved review</button>
+              </div>
+              <p id="save-status" role="status">
+                Nothing is saved automatically. Export downloads the complete
+                entered review.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <details id="source" class="source">
+        <summary>Study, source and the limits of this result</summary>
+        <div class="source-grid">
+          <div>
+            <h2>What was actually done</h2>
+            <p>
+              I read the complete nine-page paper and its three figures,
+              inspected the pinned decoder and data format, and analyzed all
+              3,999 paired released outputs. The fixed review heuristic tied
+              support-only and disagreement-only controls at the primary budget.
+              There is no demonstrated review benefit here.
+            </p>
+            <p>
+              The primary metric compares the entire normalized answer with the
+              supplied gold string. Ordinary/CAD counts are 4/7; stripped
+              full-string counts are 2/2; first-nonempty-line counts are 17/14.
+              These string metrics do not establish semantic factuality or
+              reproduce the authors’ evaluator.
+            </p>
+          </div>
+          <div>
+            <h2>What still needs checking</h2>
+            <p>
+              The cache names a 7B model, while the selected main paper table
+              reports 13B/30B LLaMA. Git hashes attest the files, not the
+              original inference environment or cache suitability. Inspected
+              examples included article continuations. These observations do not
+              refute the paper’s model results.
+            </p>
+            <p>
+              No fresh model run, human correction study, held-out validation or
+              population inference was performed. Full source text and
+              predictions are not redistributed. Weijia Shi’s Cornell Tech
+              appointment starts in July 2027; no current advising availability
+              is implied.
+            </p>
+          </div>
+        </div>
+        <p>
+          <a href="https://aclanthology.org/2024.naacl-short.69/"
+            >Paper by Shi, Han, Lewis, Tsvetkov, Zettlemoyer and Yih</a
+          >
+          ·
+          <a
+            href="https://github.com/xhan77/context-aware-decoding/tree/1281d7fcd0e7e49d786c78d3170a3048dd9f6dc2"
+            >Pinned source snapshot</a
+          >
+          ·
+          <a
+            href="https://github.com/Harsh23Kashyap/context-review-desk/blob/main/FINDINGS.md"
+            >Full findings and validation</a
+          >
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent analysis and application</span
+      ><a href="https://github.com/Harsh23Kashyap/context-review-desk"
+        >Protocol, code & saved evidence ↗</a
+      >
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "first_executed_commit": "3e510d0cd36d2975581d0ddc375ee512ac0170ab",
+  "executed_sources": {
+    "PROTOCOL.md": {
+      "path": "PROTOCOL.md",
+      "sha256": "7ae24c9411410944dc1dfe8a68f16e6017980b62de84357cb766bf60bb34f3eb"
+    },
+    "SOURCE_INPUTS.json": {
+      "path": "SOURCE_INPUTS.json",
+      "sha256": "277bb6ba2bcb005d6aa54e182ec1988c18e493c4d7a9711859d31d854244b934"
+    },
+    "check_results.py": {
+      "path": "check_results.py",
+      "sha256": "49ba318f385076f2f1a68aa693ff002304ef8b682b03f96c7a174f69c98b95f9"
+    },
+    "study.py": {
+      "path": "study.py",
+      "sha256": "ef7a04344d13966ad84b48e7b0f05619839a329579822a54bee9d42dd246df96"
+    }
+  },
+  "curated_public_snapshot_has_separate_history": true
+}

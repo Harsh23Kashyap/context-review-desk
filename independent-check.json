@@ -1,0 +1,11 @@
+{
+  "state": "passed",
+  "independently_reconstructed_cases": 3999,
+  "complete_rank_permutations": 4,
+  "curve_endpoints": 28,
+  "selective_policies": 6,
+  "raw_source_hashes": 4,
+  "no_runner_helpers_imported": true,
+  "normalization_and_mention_oracles": "Unicode regex tokens and delimited-string matching",
+  "scope": "Exact saved-census checks, not semantic factuality or new model inference"
+}
