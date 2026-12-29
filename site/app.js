@@ -806,6 +806,7 @@ function stopTrace() {
   if (timer !== null) clearInterval(timer);
   timer = null;
   $("trace-play").textContent = "Play trace";
+  $("trace-play").setAttribute("aria-pressed", "false");
 }
 function syncExport() {
   let enabled = Boolean(data);
@@ -892,9 +893,7 @@ $("budget").addEventListener("input", () => {
 $("difference").addEventListener("click", () => {
   state.difference = !state.difference;
   $("difference").setAttribute("aria-pressed", String(state.difference));
-  $("difference").textContent = state.difference
-    ? "Show full captured counts"
-    : "Show differences from support-only";
+
   renderBudget();
 });
 for (const id of ["case-query", "case-filter", "case-order"])
@@ -994,12 +993,15 @@ $("undo").addEventListener("click", () => {
   const previous = history.pop();
   if (!previous) return;
   applyDraft(previous.draft);
+  let storedRestored = true;
   try {
     if (previous.stored === null) localStorage.removeItem(storageKey);
     else localStorage.setItem(storageKey, previous.stored);
-  } catch {}
+  } catch { storedRestored = false; }
   $("undo").disabled = history.length === 0;
-  $("save-status").textContent = "Restored the previous local state.";
+  $("save-status").textContent = storedRestored
+    ? "Restored the previous draft and saved browser copy."
+    : "Restored the previous draft. The saved browser copy could not be restored.";
 });
 $("trace-next").addEventListener("click", () => {
   stopTrace();
@@ -1019,6 +1021,7 @@ $("trace-play").addEventListener("click", () => {
   state.traceStep = 0;
   renderLocal();
   $("trace-play").textContent = "Stop trace";
+  $("trace-play").setAttribute("aria-pressed", "true");
   timer = setInterval(() => {
     state.traceStep++;
     if (state.traceStep >= 3) {
@@ -1034,13 +1037,15 @@ new IntersectionObserver(
   },
   { threshold: 0.05 },
 ).observe($("local-diagram"));
+matchMedia("(prefers-reduced-motion:reduce)").addEventListener("change", e => {if(e.matches) stopTrace();});
+$("local-panel").addEventListener("focusin", e => {if(e.target.matches("textarea,select")) stopTrace();});
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopTrace();
 });
 $("theme").addEventListener("click", () => {
   const dark = document.body.classList.toggle("dark");
   $("theme").setAttribute("aria-pressed", String(dark));
-  $("theme").textContent = dark ? "Light view" : "Dark view";
+
   renderView();
 });
 $("export").addEventListener("click", exportReview);

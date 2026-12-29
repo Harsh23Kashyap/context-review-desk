@@ -7,9 +7,9 @@
       name="description"
       content="A source-bound review of 3,999 released answer pairs, with a local context-inspection desk and all strong controls."
     />
-    <title>Context Checkpoint · Inspect the evidence first</title>
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%276%27 fill=%27%23845515%27/%3E%3Ctext x=%279%27 y=%2729%27 fill=%27%23f8f6ee%27 font-size=%2727%27%3Ec%3C/text%3E%3C/svg%3E"><title>Context Checkpoint · Inspect the evidence first</title>
+    <link rel="stylesheet" href="style.css?v=c548cb201951" />
+    <script type="module" src="app.js?v=948f1d1a7022"></script>
   </head>
   <body>
     <a class="skip" href="#desk">Skip to the review desk</a>
@@ -29,7 +29,7 @@
           <p class="eyebrow">
             Context-aware decoding / an independent cache review
           </p>
-          <h1>Inspect the evidence<br />before the queue.</h1>
+          <h1>Does this cache support<br />a review queue?</h1>
           <p class="intro">
             Which answers should a reviewer inspect first? On this released
             cache, a more elaborate ranking tied its simple controls. The
@@ -76,7 +76,7 @@
         <div class="section-title">
           <div>
             <p class="eyebrow">The review desk</p>
-            <h2>Follow a result. Try a case.</h2>
+            <h2>Compare the queues. Inspect a case.</h2>
           </div>
           <button id="export" disabled>
             Export this view <span aria-hidden="true">↓</span>
@@ -315,7 +315,7 @@
               <div class="trace-tools">
                 <button id="trace-next">
                   Next inspection step <span aria-hidden="true">→</span></button
-                ><button id="trace-play">Play trace</button
+                ><button id="trace-play" aria-pressed="false">Play trace</button
                 ><output id="trace-status" aria-live="polite"></output>
               </div>
               <div
@@ -340,7 +340,7 @@
                   tabindex="0"
                   aria-label="Local policy choices"
                 ></div>
-                <pre id="local-tokens"></pre>
+                <pre id="local-tokens" tabindex="0" role="region" aria-label="Normalized local tokens"></pre>
               </details>
             </div>
             <div class="review-note">
