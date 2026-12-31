@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Cache pinned source files before verification
+        run: python .github/workflows/cache_source_inputs.py
       - name: Independently check and freshly reproduce sealed study
         run: python verify_release.py
       - uses: actions/configure-pages@v5
